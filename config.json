@@ -1,0 +1,129 @@
+{
+ "javaIp": "centricxmc.gta.how",
+ "javaPort": "25565",
+ "bedrockIp": "centricxmc.gta.how",
+ "bedrockPort": "25642",
+ "version": "Paper 26.3",
+ "discord": "https://discord.gg/6Z29EpVnK",
+ "items": [
+  {
+   "cat": "Ranks",
+   "name": "VIP",
+   "price": 29,
+   "img": "img/vip.jpg",
+   "text": "$20,000 money · 500 shards · 1 key(s) per crate"
+  },
+  {
+   "cat": "Ranks",
+   "name": "VIP+",
+   "price": 59,
+   "img": "img/vipplus.jpg",
+   "text": "$40,000 money · 1000 shards · 2 key(s) per crate"
+  },
+  {
+   "cat": "Ranks",
+   "name": "MVP",
+   "price": 99,
+   "img": "img/mvp.jpg",
+   "text": "$100,000 money · 1500 shards · 2 key(s) per crate"
+  },
+  {
+   "cat": "Ranks",
+   "name": "MVP+",
+   "price": 199,
+   "img": "img/mvpplus.jpg",
+   "text": "$500,000 money · 2000 shards · 4 key(s) per crate"
+  },
+  {
+   "cat": "Kits",
+   "name": "PvP Kit",
+   "price": 49,
+   "img": "img/kit-pvp.jpg",
+   "text": "Crystal PvP Pack"
+  },
+  {
+   "cat": "Kits",
+   "name": "VIP Kit",
+   "price": 29,
+   "img": "img/kit-vip.jpg",
+   "text": "Diamond Starter Gear"
+  },
+  {
+   "cat": "Kits",
+   "name": "MVP Kit",
+   "price": 89,
+   "img": "img/kit-mvp.jpg",
+   "text": "Enchanted Premium Gear"
+  },
+  {
+   "cat": "Kits",
+   "name": "Immortal Kit",
+   "price": 149,
+   "img": "img/kit-immortal.jpg",
+   "text": "Ultimate Endgame Kit"
+  },
+  {
+   "cat": "Crates",
+   "name": "Common Crate Keys",
+   "price": 15,
+   "img": "",
+   "text": "x5 keys"
+  },
+  {
+   "cat": "Crates",
+   "name": "Prime Crate Keys",
+   "price": 25,
+   "img": "",
+   "text": "x5 keys"
+  },
+  {
+   "cat": "Crates",
+   "name": "Crimson Crate Keys",
+   "price": 35,
+   "img": "",
+   "text": "x5 keys"
+  },
+  {
+   "cat": "Crates",
+   "name": "Gold Crate Keys",
+   "price": 49,
+   "img": "",
+   "text": "x5 keys"
+  },
+  {
+   "cat": "Crates",
+   "name": "Amethyst Crate Keys",
+   "price": 79,
+   "img": "",
+   "text": "x5 keys"
+  },
+  {
+   "cat": "Crates",
+   "name": "All-Crates Bundle",
+   "price": 149,
+   "img": "",
+   "text": "x3 keys of EVERY crate"
+  },
+  {
+   "cat": "Shards",
+   "name": "100 Shards",
+   "price": 10,
+   "img": "",
+   "text": "Starter pack"
+  },
+  {
+   "cat": "Shards",
+   "name": "500 Shards",
+   "price": 50,
+   "img": "",
+   "text": "Popular pack"
+  },
+  {
+   "cat": "Shards",
+   "name": "1000 Shards",
+   "price": 100,
+   "img": "",
+   "text": "Best value pack"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+<!doctype html><title>CentricXMC — Java & Bedrock Eco-Anarchy</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--p:#a63cf0}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:#0d0814;color:#eee8f5;font:16px/1.6 "Chakra Petch",sans-serif}
+h1,h2{font-family:"Grenze Gotisch",serif;line-height:1.1}h2{font-size:2.4rem;margin-bottom:16px}
+section{max-width:1000px;margin:auto;padding:48px 16px}
+.btn{display:inline-block;background:#6d2a9e;color:#fff;border:3px solid;border-color:#c98cff #2c0b45 #2c0b45 #c98cff;padding:10px 18px;font:600 1rem "Chakra Petch",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--p)}.btn:active{border-color:#2c0b45 #c98cff #c98cff #2c0b45}.on{background:var(--p)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.slot{background:#1a1126;border:3px solid;border-color:#0004 #6b4a8c #6b4a8c #000;padding:14px}
+.slot img,.grid>img{width:100%;display:block}
+input{width:100%;padding:10px;margin:4px 0 12px;background:#1a1126;color:#fff;border:2px solid #6b4a8c}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+header{min-height:88vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px;padding:16px;background:linear-gradient(#0d081455,#0d0814),url(img/hero.jpg) center/cover}
+header img{width:min(560px,94vw);mix-blend-mode:screen}
+nav{position:sticky;top:0;background:#0d0814ee;display:flex;gap:18px;justify-content:center;padding:10px;z-index:2}nav a{color:#fff;text-decoration:none}</style>
+<header><img src="img/logo.jpg" alt="CentricX"><p>Eco-Anarchy SMP · Survive. Build. Raid. Dominate.</p>
+<b id="st">Checking server…</b><div class="row" style="justify-content:center"><button class="btn" onclick="copy(C.javaIp)">Copy Java IP</button><button class="btn" onclick="copy(C.bedrockIp+':'+C.bedrockPort)">Copy Bedrock IP</button><a class="btn dc">Join Discord</a></div></header>
+<nav><a href="#server">Server</a><a href="#store">Store</a><a href="#world">World</a><a href="#rules">Rules</a></nav>
+<section id="server"><h2>Join the server</h2><div class="grid" id="ips"></div></section>
+<section id="store"><h2>Store</h2><p>Choose an item, then open its ticket in Discord. You pay by UPI there and staff deliver it in game.</p><br><div class="row" id="tabs"></div><br><div class="grid" id="shop"></div></section>
+<section id="world"><h2>Our world</h2><div class="grid"><img loading="lazy" src="img/lobby.jpg" alt="CentricXMC lobby"><img loading="lazy" src="img/town.jpg" alt="CentricXMC town"><img loading="lazy" src="img/portal.jpg" alt="CentricXMC portal"><img loading="lazy" src="img/airship.jpg" alt="CentricXMC airship"><img loading="lazy" src="img/cliffs.jpg" alt="CentricXMC cliffs"><img loading="lazy" src="img/hero.jpg" alt="CentricXMC hero"></div></section>
+<section id="rules"><h2>Rules</h2><div class="grid"><div class="slot"><b>Allowed</b><p>Griefing, raiding, PvP, stealing, trapping and base hunting.</p></div><div class="slot"><b>Banned</b><p>Hacked clients, cheats, exploits, harassment, threats, hate speech, slurs, sexual jokes, advertising, and lagging or crashing the server.</p></div></div><br><p>Staff decisions are final. Not affiliated with Mojang or Microsoft.</p></section>
+<script>
+let C;const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x||'';if(c)e.className=c;return e};
+function copy(t){navigator.clipboard.writeText(t);$('st').textContent='Copied '+t}
+function show(cat){[...$('tabs').children].forEach(b=>b.classList.toggle('on',b.textContent===cat));$('shop').replaceChildren(...C.items.filter(i=>i.cat===cat).map(i=>{const d=el('div','','slot');if(i.img){const m=el('img');m.src=i.img;m.alt=i.name;d.append(m)}const a=el('a','Buy in Discord','btn');a.href=C.discord;d.append(el('h3',i.name+' — ₹'+i.price),el('p',i.text),a);return d}))}
+fetch('config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{C=c;
+document.querySelectorAll('.dc').forEach(a=>a.href=c.discord);
+[['Java',c.javaIp,c.javaPort],['Bedrock',c.bedrockIp,c.bedrockPort]].forEach(([n,ip,p])=>{const d=el('div','','slot');d.append(el('b',n+' Edition'),el('p',ip),el('p','Port '+p+' · '+c.version));$('ips').append(d)});
+[...new Set(c.items.map(i=>i.cat))].forEach(n=>{const b=el('button',n,'btn');b.onclick=()=>show(n);$('tabs').append(b)});show('Ranks');
+fetch('https://api.mcsrvstat.us/3/'+c.javaIp+':'+c.javaPort).then(r=>r.json()).then(s=>$('st').textContent=s.online?'🟢 Online · '+s.players.online+'/'+s.players.max+' players':'🔴 Offline').catch(()=>$('st').textContent='Status unavailable')});
+</script>

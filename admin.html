@@ -1,0 +1,25 @@
+<!doctype html><title>CentricXMC Admin</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--p:#a63cf0}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:#0d0814;color:#eee8f5;font:16px/1.6 "Chakra Petch",sans-serif}
+h1,h2{font-family:"Grenze Gotisch",serif;line-height:1.1}h2{font-size:2.4rem;margin-bottom:16px}
+section{max-width:1000px;margin:auto;padding:48px 16px}
+.btn{display:inline-block;background:#6d2a9e;color:#fff;border:3px solid;border-color:#c98cff #2c0b45 #2c0b45 #c98cff;padding:10px 18px;font:600 1rem "Chakra Petch",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--p)}.btn:active{border-color:#2c0b45 #c98cff #c98cff #2c0b45}.on{background:var(--p)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.slot{background:#1a1126;border:3px solid;border-color:#0004 #6b4a8c #6b4a8c #000;padding:14px}
+.slot img,.grid>img{width:100%;display:block}
+input{width:100%;padding:10px;margin:4px 0 12px;background:#1a1126;color:#fff;border:2px solid #6b4a8c}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+header{min-height:88vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px;padding:16px;background:linear-gradient(#0d081455,#0d0814),url(img/hero.jpg) center/cover}
+header img{width:min(560px,94vw);mix-blend-mode:screen}
+nav{position:sticky;top:0;background:#0d0814ee;display:flex;gap:18px;justify-content:center;padding:10px;z-index:2}nav a{color:#fff;text-decoration:none}</style><section><h2>Admin panel</h2>
+<label>GitHub repo (user/name)<input id="repo"></label><label>GitHub token<input id="tok" type="password"></label><button class="btn" onclick="load()">Log in</button>
+<div id="f" style="margin-top:20px"></div><button class="btn" onclick="save()">Save changes</button><p id="msg"></p></section>
+<script>
+const $=id=>document.getElementById(id),K=['javaIp','javaPort','bedrockIp','bedrockPort','version','discord'];let C,sha;
+const api=(o={})=>fetch('https://api.github.com/repos/'+$('repo').value.trim()+'/contents/config.json',{...o,cache:'no-store',headers:{Authorization:'Bearer '+$('tok').value.trim()}}).then(async r=>{const j=await r.json();if(!r.ok)throw Error(j.message);return j});
+const field=(label,val,set)=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=label;i.value=val;i.oninput=()=>set(i.value);l.append(i);$('f').append(l)};
+async function load(){try{const j=await api();sha=j.sha;C=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')),c=>c.charCodeAt(0))));$('f').replaceChildren();K.forEach(k=>field(k,C[k],v=>C[k]=v));C.items.forEach(i=>field(i.cat+': '+i.name+' price ₹',i.price,v=>i.price=Number(v)));$('msg').textContent='Loaded'}catch(e){$('msg').textContent=e.message}}
+async function save(){if(!C)return;try{const b=new TextEncoder().encode(JSON.stringify(C,null,1));const j=await api({method:'PUT',body:JSON.stringify({message:'Update config',sha,content:btoa(String.fromCharCode(...b))})});sha=j.content.sha;$('msg').textContent='Saved. The site updates after Vercel redeploys.'}catch(e){$('msg').textContent=e.message}}
+</script>
