@@ -29,21 +29,32 @@ dialog{margin:auto;border:0;background:none;max-width:96vw}dialog img{max-width:
 footer{margin-top:80px;border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--t);font-size:14px}footer .row{margin:14px 0;gap:18px}
 .js section{opacity:0;transform:translateY(20px);transition:.6s}.js section.seen{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.di{width:20px;height:20px;background:currentColor;-webkit-mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/discord.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/discord.svg) center/contain no-repeat}
+.discord{background:#5865F2}
+.stage{perspective:800px;width:min(540px,100%);margin:26px auto}.logo3d{position:relative;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite}
+.tilt{transform-style:preserve-3d;transition:transform .2s}.logo3d img{display:block;width:100%;margin:0;mix-blend-mode:normal}.logo3d img+img{position:absolute;inset:0}
+.shine{position:absolute;inset:0;transform:translateZ(2px);background:linear-gradient(110deg,transparent 40%,#d9a6ffdd 50%,transparent 60%) 0/250% 100%;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat;animation:shine 4s linear infinite}
+@keyframes sway{0%,100%{transform:rotateY(-18deg) rotateX(7deg)}50%{transform:rotateY(18deg) rotateX(-5deg) translateY(-10px)}}@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+header{position:relative;overflow:hidden;perspective:700px}header>div:first-child{position:relative;z-index:1;width:100%}
+.cube{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:spin var(--d) linear infinite;pointer-events:none}
+.cube i{position:absolute;inset:0;border:1px solid #c77dff99;background:#7c3aed30;transform:var(--f) translateZ(calc(var(--s)/2))}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){.logo3d,.shine,.cube{animation:none}}
 </style></head><body>
-<nav class="glass"><a class="brand" href="#home">CENTRIC<b>XMC</b></a><div class="links"><a href="#join">Join</a><a href="#why">Features</a><a href="#store">Store</a><a href="#world">World</a><a href="#rules">Rules</a></div><a class="btn ghost small" href="#store">Store</a><a class="btn small" href="#join">Join</a></nav>
+<nav class="glass"><a class="brand" href="#home">CENTRIC<b>XMC</b></a><div class="links"><a href="#join">Join</a><a href="#why">Features</a><a href="store.html">Store</a><a href="#world">World</a><a href="#rules">Rules</a></div><a class="btn ghost small" href="store.html">Store</a><a class="btn small" href="#join">Join</a></nav>
 <header id="home"><div><div class="status glass" id="st" role="status"><i class="dot"></i><span>Checking server…</span></div>
-<img src="img/logo.jpg" alt="CentricX"><p>An Eco-Anarchy Minecraft network. Survive, build, raid and dominate in one shared world.</p>
-<div class="row"><a class="btn" href="#join">Play Now</a><a class="btn ghost" href="#store">Visit Store</a></div><div class="tags">Java Edition &nbsp;•&nbsp; Bedrock Edition &nbsp;•&nbsp; Crossplay</div></div></header>
+<div class="stage"><div class="tilt"><div class="logo3d" role="img" aria-label="CentricX"></div></div></div><p>An Eco-Anarchy Minecraft network. Survive, build, raid and dominate in one shared world.</p>
+<div class="row"><a class="btn" href="#join">Play Now</a><a class="btn ghost" href="store.html">🛒 Store</a><a class="btn discord dc" href="https://discord.gg/ZscsD8A6J"><i class="di"></i>Discord</a></div><div class="tags">Java Edition &nbsp;•&nbsp; Bedrock Edition &nbsp;•&nbsp; Crossplay</div></div></header>
 <main class="wrap">
 <section id="join"><h2>Join the server</h2><p class="sub">Copy the address, add it in Minecraft and play.</p><div class="grid two" id="ips"></div></section>
 <section id="why"><h2>Why Centric<span class="accent">XMC</span></h2><p class="sub">Built for players who want it all.</p><div class="grid" id="feat"></div></section>
-<section id="store"><h2>Store</h2><p class="sub">Buy opens our Discord. Open your ticket, pay by UPI and staff deliver it in game.</p><div class="row" id="tabs" style="justify-content:flex-start;margin-bottom:18px"></div><div class="grid" id="shop"></div></section>
+<section id="store"><div class="card glass" style="align-items:center;text-align:center"><h2>CentricX Store</h2><p>Ranks, rank kits, crates and shards.</p><a class="btn" href="store.html">🛒 Open Store</a></div></section>
 <section id="world"><h2>Our world</h2><p class="sub">Tap a picture to view it.</p><div class="world" id="shots"></div></section>
 <section id="rules"><h2>Rules</h2><p class="sub">By joining, you agree to follow these rules.</p><div class="grid two">
 <div class="card glass"><h3>✓ Allowed</h3><p>CentricXMC is an Eco-Anarchy server. These are part of normal gameplay:</p><ul><li>Griefing</li><li>Raiding</li><li>PvP</li><li>Stealing</li><li>Trapping</li><li>Base hunting</li></ul></div>
 <div class="card glass"><h3>✕ Prohibited</h3><ul><li>Hacked clients</li><li>Cheats</li><li>Exploits</li><li>Any unfair gameplay advantage</li><li>Excessive harassment</li><li>Threats</li><li>Hate speech</li><li>Disrespect toward players or staff</li><li>Offensive language or slurs</li><li>Adult jokes or sexual content</li><li>Advertising other servers or communities without permission</li><li>Attempting to crash, lag, damage or disrupt the server</li></ul></div></div><p class="sub" style="margin-top:14px">Staff decisions are final.</p></section>
 </main>
-<footer><div class="wrap"><div class="brand">CENTRIC<b>XMC</b></div><div class="row"><a href="#join">Join</a><a href="#store">Store</a><a href="#world">World</a><a href="#rules">Rules</a><a class="dc">Discord</a></div><p id="info"></p><p>© 2026 CentricXMC. Not affiliated with Mojang or Microsoft.</p></div></footer>
+<footer><div class="wrap"><div class="brand">CENTRIC<b>XMC</b></div><div class="row"><a href="#join">Join</a><a href="store.html">Store</a><a href="#world">World</a><a href="#rules">Rules</a><a class="dc btn small discord" href="https://discord.gg/ZscsD8A6J"><i class="di"></i>Discord</a></div><p id="info"></p><p>© 2026 CentricXMC. Not affiliated with Mojang or Microsoft.</p></div></footer>
 <dialog onclick="this.close()"><img alt="World screenshot"></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -58,11 +69,12 @@ const urls=['https://api.mcstatus.io/v2/status/java/'+java,'https://api.mcstatus
 const r=(await Promise.allSettled(urls.map(u=>fetch(u).then(x=>{if(!x.ok)throw 0;return x.json()})))).filter(x=>x.status==='fulfilled').map(x=>x.value);
 const up=r.find(x=>x.online),s=$('#st');s.classList.toggle('up',!!up);s.classList.toggle('down',!up&&r.length>0);
 s.lastElementChild.textContent=up?'Server online'+(up.players?' · '+up.players.online+'/'+up.players.max+' players':''):r.length?'Server offline':'Status unavailable'}
+const L=$('.logo3d');for(let i=7;i>=0;i--){const m=el('img');m.src='img/logo.png';m.alt='';m.style.transform='translateZ('+(-i*4)+'px)';if(i)m.style.filter='brightness('+(.55-i*.05)+') sepia(1) hue-rotate(220deg) saturate(5)';L.append(m)}L.append(el('span','shine'));
+addEventListener('pointermove',e=>{$('.tilt').style.transform='rotateY('+(e.clientX/innerWidth-.5)*24+'deg) rotateX('+(.5-e.clientY/innerHeight)*16+'deg)'});
+[[6,16,34,11],[84,20,22,8],[10,74,20,9],[82,70,42,14],[48,88,16,7]].forEach(([x,y,s,d])=>{const c=el('div','cube');c.style.cssText=`left:${x}%;top:${y}%;--s:${s}px;--d:${d}s`;['rotateY(0deg)','rotateY(90deg)','rotateY(180deg)','rotateY(270deg)','rotateX(90deg)','rotateX(-90deg)'].forEach(f=>{const i=el('i');i.style.setProperty('--f',f);c.append(i)});$('header').append(c)});
 fetch('config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{
 $$('.dc').forEach(a=>a.href=c.discord);
 $('#info').textContent='Java: '+c.javaIp+' · Bedrock: '+c.bedrockIp+':'+c.bedrockPort;
 [['Java Edition',c.javaIp,c.javaPort,['Open Multiplayer','Tap Add Server','Paste the address and join']],['Bedrock Edition',c.bedrockIp,c.bedrockPort,['Open Play, then Servers','Tap Add Server','Enter the address and port']]].forEach(([n,ip,port,steps])=>{const d=el('div','card glass'),o=el('ol'),row=el('div','row'),a=el('button','btn','Copy IP'),b=el('button','btn ghost','Copy port');a.onclick=()=>copy(ip,a);b.onclick=()=>copy(String(port),b);steps.forEach(s=>o.append(el('li','',s)));row.append(a,b);d.append(el('h3','',n),el('div','ip',ip),el('p','','Port '+port+' · '+c.version),o,row);$('#ips').append(d)});
-const show=cat=>{$$('#tabs button').forEach(b=>b.classList.toggle('ghost',b.textContent!==cat));$('#shop').replaceChildren(...c.items.filter(i=>i.cat===cat).map(i=>{const d=el('div','card glass'),a=el('a','btn','Buy now');a.href=c.discord;a.target='_blank';a.rel='noopener';if(i.img){const m=el('img');m.src=i.img;m.alt=i.name;d.append(m)}d.append(el('h3','',i.name),el('div','price','₹'+i.price),el('p','',i.text),a);return d}))};
-const cats=[...new Set(c.items.map(i=>i.cat))];cats.forEach(n=>{const b=el('button','btn small ghost',n);b.onclick=()=>show(n);$('#tabs').append(b)});show(cats[0]);
 status(c);setInterval(()=>status(c),60000)}).catch(()=>$('#st').lastElementChild.textContent='Could not load server details');
 </script></body></html>
