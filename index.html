@@ -35,11 +35,13 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:36px 0;text-alig
 .tilt{transform-style:preserve-3d;transition:transform .2s}.logo3d img{display:block;width:100%;margin:0;mix-blend-mode:normal}.logo3d img+img{position:absolute;inset:0}
 .shine{position:absolute;inset:0;transform:translateZ(2px);background:linear-gradient(110deg,transparent 40%,#d9a6ffdd 50%,transparent 60%) 0/250% 100%;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat;animation:shine 4s linear infinite}
 @keyframes sway{0%,100%{transform:rotateY(-18deg) rotateX(7deg)}50%{transform:rotateY(18deg) rotateX(-5deg) translateY(-10px)}}@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
-header{position:relative;overflow:hidden;perspective:700px}header>div:first-child{position:relative;z-index:1;width:100%}
+header{position:relative;overflow:hidden;perspective:700px}header>div{position:relative;z-index:1;width:100%}
 .cube{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:spin var(--d) linear infinite;pointer-events:none}
 .cube i{position:absolute;inset:0;border:1px solid #c77dff99;background:#7c3aed30;transform:var(--f) translateZ(calc(var(--s)/2))}
 @keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
 @media(prefers-reduced-motion:reduce){.logo3d,.shine,.cube{animation:none}}
+header{background:#000}header canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header:after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,#08070D)}
 </style></head><body>
 <nav class="glass"><a class="brand" href="#home">CENTRIC<b>XMC</b></a><div class="links"><a href="#join">Join</a><a href="#why">Features</a><a href="store.html">Store</a><a href="#world">World</a><a href="#rules">Rules</a></div><a class="btn ghost small" href="store.html">Store</a><a class="btn small" href="#join">Join</a></nav>
 <header id="home"><div><div class="status glass" id="st" role="status"><i class="dot"></i><span>Checking server…</span></div>
@@ -71,7 +73,19 @@ const up=r.find(x=>x.online),s=$('#st');s.classList.toggle('up',!!up);s.classLis
 s.lastElementChild.textContent=up?'Server online'+(up.players?' · '+up.players.online+'/'+up.players.max+' players':''):r.length?'Server offline':'Status unavailable'}
 const L=$('.logo3d');for(let i=7;i>=0;i--){const m=el('img');m.src='img/logo.png';m.alt='';m.style.transform='translateZ('+(-i*4)+'px)';if(i)m.style.filter='brightness('+(.55-i*.05)+') sepia(1) hue-rotate(220deg) saturate(5)';L.append(m)}L.append(el('span','shine'));
 addEventListener('pointermove',e=>{$('.tilt').style.transform='rotateY('+(e.clientX/innerWidth-.5)*24+'deg) rotateX('+(.5-e.clientY/innerHeight)*16+'deg)'});
-[[6,16,34,11],[84,20,22,8],[10,74,20,9],[82,70,42,14],[48,88,16,7]].forEach(([x,y,s,d])=>{const c=el('div','cube');c.style.cssText=`left:${x}%;top:${y}%;--s:${s}px;--d:${d}s`;['rotateY(0deg)','rotateY(90deg)','rotateY(180deg)','rotateY(270deg)','rotateX(90deg)','rotateX(-90deg)'].forEach(f=>{const i=el('i');i.style.setProperty('--f',f);c.append(i)});$('header').append(c)});
+const cv=el('canvas'),g=cv.getContext('2d');$('header').prepend(cv);let W,H,B=[];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);
+B=Array.from({length:Math.min(46,W/14|0)+10},(_,i)=>({x:Math.random()*W,y:Math.random()*H,s:6+(i/60)**2*38,p:Math.random()*7}));if(still)draw(0)}
+function face(c,a,...q){g.beginPath();q.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=c;g.fill();g.strokeStyle='rgba(190,110,255,'+a+')';g.stroke()}
+function draw(t){g.clearRect(0,0,W,H);
+const z=34,o=still?0:t/90%z;g.strokeStyle='#a020f022';g.beginPath();for(let x=o-z;x<W;x+=z){g.moveTo(x,0);g.lineTo(x,H)}for(let y=o-z;y<H;y+=z){g.moveTo(0,y);g.lineTo(W,y)}g.stroke();
+const v=g.createRadialGradient(W/2,H/2,40,W/2,H/2,H*.6);v.addColorStop(0,'#000a');v.addColorStop(1,'#0000');g.fillStyle=v;g.fillRect(0,0,W,H);
+B.forEach(b=>{if(!still){b.y-=b.s/90;if(b.y<-b.s*2){b.y=H+b.s*2;b.x=Math.random()*W}}
+const s=b.s,x=b.x,y=b.y+Math.sin(t/900+b.p)*6,h=s*.5,a=.2+s/80;g.globalAlpha=.3+s/70;
+face('#7c3aed',a,[x,y-h],[x+s,y],[x,y+h],[x-s,y]);face('#2a0b4a',a,[x-s,y],[x,y+h],[x,y+h+s],[x-s,y+s]);face('#160528',a,[x+s,y],[x,y+h],[x,y+h+s],[x+s,y+s]);g.globalAlpha=1});
+if(!still)requestAnimationFrame(draw)}
+size();addEventListener('resize',()=>{if(cv.clientWidth!==W)size()});if(!still)requestAnimationFrame(draw);
 fetch('config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{
 $$('.dc').forEach(a=>a.href=c.discord);
 $('#info').textContent='Java: '+c.javaIp+' · Bedrock: '+c.bedrockIp+':'+c.bedrockPort;
