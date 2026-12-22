@@ -1,148 +1,71 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>VoidHackX AI — Hack the Gap, Learn the Skills</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<canvas id="net-canvas"></canvas>
-<div class="scanline-overlay"></div>
-<div class="spotlight" id="spotlight"></div>
-
-<!-- NAVBAR -->
-<nav class="navbar">
-  <div class="nav-logo">&gt;_ VoidHackX<span class="accent">AI</span></div>
-  <div class="nav-links">
-    <a href="#features">Features</a>
-    <a href="#tools">Tools</a>
-    <a href="#docs">Documentation</a>
-    <a href="#" onclick="return false;">Blog</a>
-    <a href="#" onclick="return false;">GitHub</a>
-  </div>
-  <button class="hamburger" id="hamburger">☰</button>
-</nav>
-
-<!-- HERO -->
-<header class="hero" id="top">
-  <div class="hero-tag">[ SYSTEM STATUS: ONLINE ]</div>
-  <h1 class="hero-title">Hack the Gap,<br>Learn the <span class="accent">Skills</span>.</h1>
-  <p class="hero-sub">An AI assistant for cybersecurity, reverse engineering &amp; secure code — built for people who actually ship exploits, not just read about them.</p>
-  <div class="hero-cta">
-    <button class="btn-bracket btn-fill" onclick="openApp(event)">[ START LEARNING ]</button>
-    <a href="#features" class="btn-bracket">[ VIEW FEATURES ]</a>
-  </div>
-  <div class="scroll-cue">SCROLL_</div>
-</header>
-
-<!-- FEATURES -->
-<section class="section" id="features">
-  <div class="section-head">
-    <div class="section-tag">// 01_CAPABILITIES</div>
-    <h2>Domains of Expertise</h2>
-    <p>Twelve verticals. One terminal.</p>
-  </div>
-  <div class="card-grid" id="feature-grid"></div>
-</section>
-
-<!-- TOOLS AND UTILITIES -->
-<section class="section alt" id="tools">
-  <div class="section-head">
-    <div class="section-tag">// 02_TOOLING</div>
-    <h2>Tools and Utilities</h2>
-    <p>Reference modules the assistant draws on when you ask.</p>
-  </div>
-  <div class="card-grid two-col" id="tools-grid"></div>
-  <p class="more-note">And much more being added regularly. Stay tuned.</p>
-</section>
-
-<!-- DOCUMENTATION -->
-<section class="section" id="docs">
-  <div class="section-head">
-    <div class="section-tag">// 03_DOCS</div>
-    <h2>Documentation</h2>
-    <p>Everything you need to get running.</p>
-  </div>
-  <div class="card-grid two-col" id="docs-grid"></div>
-</section>
-
-<footer>
-  <div class="foot-brand">&gt;_ VoidHackX AI</div>
-  <div class="foot-meta">Built with FastAPI + Gemini · v2.0.0</div>
-  <div class="foot-links">
-    <a href="#" onclick="return false;">GitHub</a>
-    <a href="#" onclick="return false;">Discord</a>
-    <a href="#" onclick="return false;">Privacy</a>
-    <a href="#" onclick="return false;">Terms</a>
-  </div>
-</footer>
-
-<!-- CHAT APP -->
-<div class="app" id="app">
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-top">
-      <div class="sidebar-logo">&gt;_ VoidHackX</div>
-      <button class="icon-btn" onclick="toggleSidebar()" title="Collapse">⟨⟩</button>
-    </div>
-    <button class="new-chat-btn" onclick="newChat(event)">[ + NEW_CHAT ]</button>
-    <div class="search-box">
-      <span>&gt;</span>
-      <input type="text" placeholder="search_chats..." />
-    </div>
-    <div class="side-section-label">// chat_history</div>
-    <div class="chat-history" id="chat-history">
-      <div class="history-item active">SQL Injection Basics</div>
-      <div class="history-item">Python Reverse Shell Theory</div>
-      <div class="history-item">Bug Bounty Recon Workflow</div>
-      <div class="history-item">Linux Privilege Escalation</div>
-      <div class="history-item">JWT Token Analysis</div>
-    </div>
-    <div class="sidebar-bottom">
-      <div class="side-link">★ Saved Prompts</div>
-      <div class="side-link">⚙ Settings</div>
-      <div class="side-link">i About</div>
-      <div class="side-link">⌨ Shortcuts</div>
-    </div>
-  </aside>
-
-  <div class="chat-main">
-    <button class="icon-btn close-app" onclick="closeApp()" title="Back to site">✕</button>
-    <div class="chat-topbar">
-      <div class="chat-topbar-left">
-        <button class="collapse-btn" onclick="toggleSidebar()">☰</button>
-        <div class="chat-title">VoidHackX AI <span>gemini-flash-latest</span></div>
-      </div>
-    </div>
-
-    <div class="messages" id="messages">
-      <div class="msg ai">
-        <div class="msg-avatar">&gt;_</div>
-        <div class="msg-bubble">
-          <p>Session initialized. I'm <strong>VoidHackX AI</strong> — ask me about Linux, networking, reverse engineering, bug bounty, or secure coding.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="drop-zone-overlay" id="drop-zone">Drop file to attach</div>
-
-    <div class="input-area">
-      <div class="input-shell">
-        <button class="tool-btn" title="Attach file" onclick="document.getElementById('file-input').click()">📎</button>
-        <button class="tool-btn" title="Image" onclick="document.getElementById('file-input').click()">🖼</button>
-        <textarea id="chat-input" placeholder="ask_voidhackx --anything" rows="1"></textarea>
-        <button class="tool-btn" title="Voice input">🎙</button>
-        <button class="send-btn" id="send-btn" onclick="sendMessage(event)">➤</button>
-      </div>
-      <input type="file" id="file-input" style="display:none" />
-      <div class="input-hint">VoidHackX AI can make mistakes. Verify critical security information.</div>
-    </div>
-  </div>
-</div>
-
-<script src="script.js"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CentricXMC — Java & Bedrock Eco-Anarchy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--p:#b14cff;--g:#ffc56b;--bg:#07040d}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:#f1eafb;font:500 17px/1.55 Rajdhani,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Cinzel,serif;line-height:1.2}
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:center;gap:6px;padding:10px;background:#07040dcc;backdrop-filter:blur(12px);border-bottom:1px solid #b14cff55}
+nav a{color:#fff;text-decoration:none;padding:5px 12px;font-weight:700}
+header{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;padding:72px 16px 32px;overflow:hidden;isolation:isolate}
+.bg{position:absolute;inset:0;z-index:-3;background:center/cover;opacity:0;transform:scale(1.15);transition:opacity 1.5s,transform 8s}.bg.on{opacity:.75;transform:scale(1)}
+header:after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 50% 40%,#3b0a6a66,#07040dbb 70%),linear-gradient(transparent 60%,var(--bg))}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.logo{width:min(620px,94vw);mix-blend-mode:screen;animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px)}}
+.pill{border:1px solid #fff3;border-radius:99px;padding:6px 18px;background:#0008;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{border:0;cursor:pointer;text-decoration:none;color:#fff;font:700 1.05rem Rajdhani,sans-serif;padding:13px 26px;background:linear-gradient(110deg,#6a16c9,#c44dff,#6a16c9) 0/200%;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:.4s;display:inline-block;text-align:center}
+.btn:hover,.btn.on{background-position:100%;transform:translateY(-2px)}.alt{background:#ffffff1c}
+section{max-width:1080px;margin:auto;padding:56px 16px;text-align:center}
+h2{font-size:clamp(1.8rem,7vw,2.8rem);margin-bottom:24px;background:linear-gradient(#fff,#c98cff);-webkit-background-clip:text;color:transparent}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,320px));justify-content:center}
+.card{background:linear-gradient(160deg,#24123bcc,#0e0818);border:1px solid #b14cff44;border-radius:16px;padding:20px;transition:.3s;display:flex;flex-direction:column;gap:10px}
+.card:hover{transform:translateY(-6px);border-color:var(--p);box-shadow:0 12px 40px #b14cff44}
+.card img{width:100%;border-radius:10px}.card .btn{margin-top:auto}.price{color:var(--g);font-size:2rem;font-weight:700}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.shots img{width:min(520px,85%);flex:none;border-radius:16px;scroll-snap-align:center;cursor:zoom-in}
+dialog{margin:auto;border:0;background:none;max-width:96vw}dialog img{max-width:100%;max-height:85vh}dialog::backdrop{background:#000e}
+details{max-width:680px;margin:0 auto 10px;text-align:left}summary{cursor:pointer;font-weight:700}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}.reveal.seen{opacity:1;transform:none}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:#1d0f30;border:1px solid var(--p);padding:10px 20px;border-radius:99px;z-index:10;opacity:0;pointer-events:none;transition:.3s}#toast.on{opacity:1}
+footer{text-align:center;padding:32px 16px;border-top:1px solid #b14cff33;color:#b9acd0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav><a href="#join">Join</a><a href="#store">Store</a><a href="#world">World</a><a href="#rules">Rules</a></nav>
+<header><div class="bg on" style="background-image:url(img/hero.jpg)"></div><div class="bg" style="background-image:url(img/town.jpg)"></div><div class="bg" style="background-image:url(img/lobby.jpg)"></div><canvas></canvas>
+<img class="logo" src="img/logo.jpg" alt="CentricX"><h3>Eco-Anarchy SMP</h3><p>Survive. Build. Raid. Dominate.</p>
+<div class="pill" id="st" role="status">⏳ Checking server…</div>
+<div class="row"><a class="btn" href="#join">▶ Play Now</a><a class="btn alt" href="#store">Store</a><a class="btn alt dc">Discord</a></div></header>
+<section id="join" class="reveal"><h2>Join the Battle</h2><div class="grid" id="ips"></div></section>
+<section class="reveal"><h2>Why CentricXMC</h2><div class="grid" id="feat"></div></section>
+<section id="store" class="reveal"><h2>Store</h2><div class="row" id="tabs"></div><br><div class="grid" id="shop"></div><br><p>Buy → open your Discord ticket → pay by UPI → staff delivers in game.</p></section>
+<section id="world" class="reveal"><h2>Our World</h2><div class="shots" id="shots"></div></section>
+<section id="rules" class="reveal"><h2>Rules</h2>
+<details class="card" open><summary>✅ Allowed</summary><p>Griefing, raiding, PvP, stealing, trapping and base hunting.</p></details>
+<details class="card"><summary>⛔ Banned</summary><p>Hacked clients, cheats, exploits, harassment, threats, hate speech, slurs, sexual jokes, advertising, and lagging or crashing the server.</p></details>
+<p>Staff decisions are final.</p></section>
+<footer>© 2026 CentricXMC · Not affiliated with Mojang or Microsoft</footer>
+<dialog onclick="this.close()"><img alt="Screenshot"></dialog><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),2000)}
+function copy(v){navigator.clipboard.writeText(v).then(()=>toast('Copied '+v)).catch(()=>toast('Copy this: '+v))}
+[['⚔️','PvP & Raids','No safe promises. Defend what you build.'],['💰','Player Economy','Trade, sell and get rich.'],['🏰','Base Building','Hide a bunker or raise a fortress.'],['🔑','Crates & Keys','Open crates for rare loot.'],['📱','Crossplay','Java and Bedrock share one world.'],['🎉','Events','Community events and giveaways.']].forEach(([i,h,p])=>{const d=el('div','card');d.append(el('div','price',i),el('h3','',h),el('p','',p));$('#feat').append(d)});
+['lobby','town','portal','airship','cliffs','hero'].forEach(n=>{const m=el('img');m.src='img/'+n+'.jpg';m.alt=n;m.loading='lazy';m.onclick=()=>{$('dialog img').src=m.src;$('dialog').showModal()};$('#shots').append(m)});
+const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add('seen')),{threshold:0});document.querySelectorAll('.reveal').forEach(s=>io.observe(s));
+let slide=0;setInterval(()=>{const b=document.querySelectorAll('.bg');b[slide].classList.remove('on');slide=(slide+1)%b.length;b[slide].classList.add('on')},6000);
+const cv=$('canvas'),cx=cv.getContext('2d');let P=[];
+function size(){cv.width=cv.clientWidth;cv.height=cv.clientHeight;P=Array.from({length:50},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,s:1+Math.random()*3,v:.2+Math.random()*.8}))}
+function draw(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=cv.height;cx.fillStyle=p.s>2.5?'#ffc56b':'#c46bff';cx.fillRect(p.x,p.y,p.s,p.s)});requestAnimationFrame(draw)}
+size();addEventListener('resize',size);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)draw();
+async function status(c){
+const port=String(c.javaPort||''),java=c.javaIp+(port&&port!=='25565'?':'+port:''),bed=c.bedrockIp+':'+c.bedrockPort;
+const urls=['https://api.mcstatus.io/v2/status/java/'+java,'https://api.mcstatus.io/v2/status/bedrock/'+bed,'https://api.mcsrvstat.us/3/'+java,'https://api.mcsrvstat.us/bedrock/3/'+bed];
+const r=(await Promise.allSettled(urls.map(u=>fetch(u,{signal:AbortSignal.timeout(9000)}).then(x=>{if(!x.ok)throw 0;return x.json()})))).filter(x=>x.status==='fulfilled').map(x=>x.value);
+const up=r.find(x=>x.online);
+$('#st').textContent=up?'🟢 Online'+(up.players?' · '+up.players.online+'/'+up.players.max+' players':''):r.length?'🔴 Offline':'⚪ Status unavailable'}
+fetch('config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{
+document.querySelectorAll('.dc').forEach(a=>a.href=c.discord);
+[['☕ Java',c.javaIp,c.javaPort],['📱 Bedrock',c.bedrockIp,c.bedrockPort]].forEach(([n,ip,port])=>{const d=el('div','card'),a=el('button','btn','Copy IP'),b=el('button','btn alt','Copy Port '+port);a.onclick=()=>copy(ip);b.onclick=()=>copy(String(port));d.append(el('h3','',n),el('p','price',ip),el('p','',c.version),a,b);$('#ips').append(d)});
+const show=cat=>{document.querySelectorAll('#tabs .btn').forEach(b=>b.classList.toggle('on',b.textContent===cat));$('#shop').replaceChildren(...c.items.filter(i=>i.cat===cat).map(i=>{const d=el('div','card'),a=el('a','btn','Buy in Discord');a.href=c.discord;if(i.img){const m=el('img');m.src=i.img;m.alt=i.name;d.append(m)}d.append(el('h3','',i.name),el('div','price','₹'+i.price),el('p','',i.text),a);return d}))};
+const cats=[...new Set(c.items.map(i=>i.cat))];cats.forEach(n=>{const b=el('button','btn alt',n);b.onclick=()=>show(n);$('#tabs').append(b)});show(cats[0]);
+status(c);setInterval(()=>status(c),60000)}).catch(()=>$('#st').textContent='⚠️ Could not load server details');
+</script></body></html>
